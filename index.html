@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI-Powered Marketing Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://db.onlinewebfonts.com/c/304a6edcec9f8858eeaafc2ac18243f4?family=Askan+Light" rel="stylesheet" />
+    <style>
+      @font-face {
+        font-family: "PP Neue Montreal";
+        src: url("https://assets.website-files.com/6009ec8cda7f305645c9d91b/60176f9bb43e36419997ecfe_PPNeueMontreal-Book.otf") format("opentype");
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "PP Neue Montreal";
+        src: url("https://assets.website-files.com/6009ec8cda7f305645c9d91b/60176f9b39c5673e51a86f5a_PPNeueMontreal-Medium.otf") format("opentype");
+        font-weight: 500;
+        font-display: swap;
+      }
+
+      :root {
+        --ink: #051a24;
+        --deep: #0d212c;
+        --muted: #4f6067;
+        --line: rgba(5, 26, 36, 0.12);
+        --warm: #f3eee6;
+        --sage: #dce7df;
+        --sky: #d9e8f2;
+        --coral: #f0d4c7;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #fff;
+        color: var(--ink);
+        font-family: "PP Neue Montreal", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .hero {
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+        color: #fff;
+      }
+
+      .hero-media {
+        height: 100%;
+        inset: 0;
+        object-fit: cover;
+        object-position: center center;
+        position: absolute;
+        width: 100%;
+      }
+
+      .hero::after {
+        background:
+          linear-gradient(90deg, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.18) 44%, rgba(0, 0, 0, 0.08) 100%),
+          linear-gradient(0deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0) 44%);
+        content: "";
+        inset: 0;
+        pointer-events: none;
+        position: absolute;
+        z-index: 1;
+      }
+
+      .hero-shell {
+        display: flex;
+        flex-direction: column;
+        inset: 0;
+        padding: 16px;
+        position: absolute;
+        z-index: 2;
+      }
+
+      .top-nav {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .brand-pill {
+        align-items: center;
+        background: rgba(0, 0, 0, 0.22);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        display: flex;
+        padding: 12px 18px;
+      }
+
+      .brand-text {
+        font-family: Inter, sans-serif;
+        font-size: 15px;
+        letter-spacing: 0.02em;
+      }
+
+      .brand-text strong {
+        font-weight: 700;
+      }
+
+      .nav-button,
+      .glass-button,
+      .dark-button,
+      .light-button {
+        align-items: center;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        display: inline-flex;
+        font-weight: 500;
+        justify-content: center;
+        transition: opacity 180ms ease, transform 180ms ease;
+        white-space: nowrap;
+      }
+
+      .nav-button:hover,
+      .glass-button:hover,
+      .dark-button:hover,
+      .light-button:hover {
+        opacity: 0.84;
+        transform: translateY(-1px);
+      }
+
+      .nav-button {
+        background: #fff;
+        color: #111827;
+        display: none;
+        font-family: Inter, sans-serif;
+        font-size: 14px;
+        padding: 12px 22px;
+      }
+
+      .hero-spacer {
+        flex: 1;
+      }
+
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding-bottom: 16px;
+      }
+
+      .hero h1 {
+        font-family: "Askan Light", Georgia, serif;
+        font-size: clamp(1.8rem, 7.2vw, 3.65rem);
+        font-weight: 400;
+        letter-spacing: 0;
+        line-height: 1.02;
+        max-width: 540px;
+      }
+
+      .hero-copy {
+        color: rgba(255, 255, 255, 0.74);
+        font-family: Inter, sans-serif;
+        font-size: clamp(0.82rem, 1.8vw, 1rem);
+        line-height: 1.56;
+        max-width: 500px;
+      }
+
+      .hero-actions {
+        display: flex;
+        margin-top: 20px;
+      }
+
+      .hero-connect {
+        background: #fff;
+        border-radius: 999px;
+        color: #111827;
+        display: inline-flex;
+        font-family: Inter, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 13px 22px;
+      }
+
+      .feature-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .feature-pills a,
+      .feature-pills span {
+        background: rgba(0, 0, 0, 0.32);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        color: #fff;
+        display: inline-flex;
+        font-family: Inter, sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 10px 14px;
+      }
+
+      .desktop-pills {
+        display: none;
+      }
+
+      .section {
+        padding: 72px 24px;
+      }
+
+      .narrow {
+        margin: 0 auto;
+        max-width: 760px;
+      }
+
+      .studio-logo {
+        color: var(--ink);
+        font-family: "Askan Light", Georgia, serif;
+        font-size: clamp(34px, 7vw, 48px);
+        font-weight: 400;
+        letter-spacing: 0;
+        margin-bottom: 16px;
+      }
+
+      .eyebrow {
+        color: var(--ink);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+
+      .display {
+        color: var(--deep);
+        font-family: "PP Neue Montreal", Inter, sans-serif;
+        font-size: clamp(34px, 7vw, 48px);
+        font-weight: 650;
+        letter-spacing: 0;
+        line-height: 1.08;
+      }
+
+      .serif {
+        font-family: "PP Neue Montreal", Inter, sans-serif;
+        font-weight: 650;
+      }
+
+      .body-stack {
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        font-size: 16px;
+        gap: 22px;
+        line-height: 1.62;
+        margin-top: 26px;
+      }
+
+      .profile-grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 30px;
+      }
+
+      .profile-item {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: 0 10px 28px rgba(5, 26, 36, 0.06);
+        padding: 18px;
+      }
+
+      .profile-item span {
+        color: var(--muted);
+        display: block;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+      }
+
+      .profile-item strong,
+      .profile-item a {
+        color: var(--deep);
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 1.25;
+      }
+
+      .button-row {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .dark-button {
+        background: var(--ink);
+        box-shadow: 0 1px 2px rgba(5, 26, 36, 0.1), 0 4px 4px rgba(5, 26, 36, 0.09), 0 9px 6px rgba(5, 26, 36, 0.05), inset 0 2px 8px rgba(255, 255, 255, 0.36);
+        color: #fff;
+        padding: 14px 24px;
+      }
+
+      .light-button {
+        background: #fff;
+        box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 4px 30px rgba(0, 0, 0, 0.08);
+        color: var(--ink);
+        padding: 14px 24px;
+      }
+
+      .logo-row {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-top: 34px;
+      }
+
+      .logo-row span {
+        font-size: 20px;
+        font-weight: 500;
+      }
+
+      .capabilities {
+        display: grid;
+        gap: 18px;
+        margin: 0 auto;
+        max-width: 1180px;
+      }
+
+      .section-head {
+        align-items: end;
+        display: grid;
+        gap: 18px;
+        margin: 0 auto 30px;
+        max-width: 1180px;
+      }
+
+      .section-head p {
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.56;
+        max-width: 520px;
+      }
+
+      .card {
+        border-radius: 30px;
+        min-height: 260px;
+        padding: 28px;
+      }
+
+      .card h3 {
+        font-size: 23px;
+        font-weight: 500;
+        margin-bottom: 16px;
+      }
+
+      .card p,
+      .card li {
+        color: rgba(5, 26, 36, 0.74);
+        font-size: 15px;
+        line-height: 1.58;
+      }
+
+      .card ul {
+        display: grid;
+        gap: 10px;
+        list-style: none;
+        margin-top: 20px;
+      }
+
+      .card.dark {
+        background: var(--ink);
+        color: #f6fcff;
+      }
+
+      .card.dark p,
+      .card.dark li {
+        color: #dce9ef;
+      }
+
+      .card.warm {
+        background: var(--warm);
+      }
+
+      .card.sage {
+        background: var(--sage);
+      }
+
+      .card.sky {
+        background: var(--sky);
+      }
+
+      .video-showcase {
+        display: grid;
+        gap: 24px;
+        margin: 0 auto;
+        max-width: 1180px;
+      }
+
+      .video-copy {
+        align-items: end;
+        display: grid;
+        gap: 18px;
+      }
+
+      .video-copy h2 {
+        color: var(--deep);
+        font-size: clamp(36px, 7vw, 70px);
+        font-weight: 650;
+        line-height: 1;
+      }
+
+      .video-copy p {
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.58;
+        max-width: 640px;
+      }
+
+      .video-frame {
+        background: #071b24;
+        border-radius: 34px;
+        box-shadow: 0 18px 48px rgba(5, 26, 36, 0.18);
+        overflow: hidden;
+        padding: 10px;
+      }
+
+      .video-frame iframe {
+        aspect-ratio: 16 / 9;
+        background: #000;
+        border: 0;
+        border-radius: 26px;
+        display: block;
+        width: 100%;
+      }
+
+      .video-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .video-tags span {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        color: #f7fbfd;
+        font-size: 13px;
+        padding: 9px 12px;
+      }
+
+      .mbti-panel {
+        background: #071b24;
+        border-radius: 34px;
+        color: #f7fbfd;
+        display: grid;
+        gap: 28px;
+        margin: 0 auto;
+        max-width: 1180px;
+        overflow: hidden;
+        padding: clamp(28px, 5vw, 52px);
+        position: relative;
+      }
+
+      .mbti-panel::before {
+        background: radial-gradient(circle at 76% 18%, rgba(245, 194, 105, 0.42), transparent 28%),
+          linear-gradient(135deg, rgba(118, 199, 181, 0.18), transparent 40%);
+        content: "";
+        inset: 0;
+        pointer-events: none;
+        position: absolute;
+      }
+
+      .mbti-copy,
+      .mbti-meter {
+        position: relative;
+        z-index: 1;
+      }
+
+      .mbti-badge {
+        align-items: center;
+        background: #f4c16a;
+        border-radius: 999px;
+        color: #071b24;
+        display: inline-flex;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        margin-bottom: 18px;
+        padding: 9px 14px;
+      }
+
+      .mbti-copy h2 {
+        font-size: clamp(38px, 8vw, 78px);
+        line-height: 0.98;
+        margin-bottom: 18px;
+      }
+
+      .mbti-copy p {
+        color: rgba(247, 251, 253, 0.76);
+        font-size: 17px;
+        line-height: 1.62;
+        max-width: 620px;
+      }
+
+      .mbti-meter {
+        display: grid;
+        gap: 12px;
+      }
+
+      .trait {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+        display: grid;
+        gap: 6px;
+        padding: 15px 16px;
+      }
+
+      .trait span {
+        color: rgba(247, 251, 253, 0.66);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .trait strong {
+        font-size: 18px;
+      }
+
+      .enjoy-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        margin: 0 auto;
+        max-width: 1180px;
+      }
+
+      .enjoy-card {
+        border-radius: 28px;
+        color: var(--deep);
+        min-height: 210px;
+        overflow: hidden;
+        padding: 22px;
+        position: relative;
+      }
+
+      .enjoy-card::after {
+        bottom: -28px;
+        color: rgba(5, 26, 36, 0.09);
+        content: attr(data-symbol);
+        font-size: 92px;
+        font-weight: 800;
+        line-height: 1;
+        position: absolute;
+        right: -8px;
+      }
+
+      .enjoy-card h3 {
+        font-size: 22px;
+        margin-bottom: 10px;
+      }
+
+      .enjoy-card p {
+        color: rgba(5, 26, 36, 0.68);
+        font-size: 14px;
+        line-height: 1.5;
+        position: relative;
+        z-index: 1;
+      }
+
+      .enjoy-card:nth-child(1) { background: #dceaf6; }
+      .enjoy-card:nth-child(2) { background: #e7ead6; }
+      .enjoy-card:nth-child(3) { background: #efe2ff; }
+      .enjoy-card:nth-child(4) { background: #f3dfc5; }
+      .enjoy-card:nth-child(5) { background: #f8d6d1; }
+
+      .partner {
+        padding: 72px 24px;
+      }
+
+      .partner-box {
+        align-items: center;
+        background: #fff;
+        border-radius: 36px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin: 0 auto;
+        max-width: 1180px;
+        min-height: 420px;
+        overflow: hidden;
+        padding: 60px 24px;
+        position: relative;
+        text-align: center;
+      }
+
+      .partner-box h2 {
+        color: var(--deep);
+        font-size: clamp(42px, 8vw, 78px);
+        font-weight: 650;
+        letter-spacing: 0;
+        line-height: 1;
+        margin-bottom: 34px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .partner-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+
+      .reveal.visible {
+        animation: fadeInUp 780ms ease forwards;
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (min-width: 640px) {
+        .hero-shell {
+          padding: 32px 40px;
+        }
+
+        .brand-pill {
+          padding: 14px 22px;
+        }
+
+        .brand-text {
+          font-size: 16px;
+        }
+
+        .nav-button {
+          display: inline-flex;
+        }
+
+        .hero-content {
+          align-items: end;
+          display: grid;
+          flex: 1;
+          gap: 28px;
+          grid-template-columns: minmax(0, 1fr) auto;
+          padding-bottom: 50px;
+        }
+
+        .hero-spacer {
+          display: none;
+        }
+
+        .desktop-pills {
+          align-items: end;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          justify-self: end;
+        }
+
+        .desktop-pills a {
+          font-size: 15px;
+          min-width: 190px;
+          padding: 15px 22px;
+        }
+
+        .mobile-pills {
+          display: none;
+        }
+
+        .button-row {
+          flex-direction: row;
+        }
+
+        .section-head {
+          grid-template-columns: 1fr 0.8fr;
+        }
+
+        .video-copy {
+          grid-template-columns: 0.9fr 1fr;
+        }
+
+        .capabilities {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .target-inner {
+          grid-template-columns: 1fr 0.9fr;
+        }
+
+        .mbti-panel {
+          grid-template-columns: 1fr 0.9fr;
+        }
+
+        .enjoy-grid {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+
+      }
+
+      @media (min-width: 1024px) {
+        .hero-media {
+          object-position: center center;
+        }
+
+        .hero-shell {
+          padding-left: 48px;
+          padding-right: 48px;
+        }
+
+        .capabilities {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 768px) and (max-width: 1023px) {
+        .hero-media {
+          object-position: 58% center;
+        }
+
+        .enjoy-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 767px) {
+        .hero-media {
+          object-position: 60% center;
+        }
+
+        .profile-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .enjoy-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero" id="home">
+        <img class="hero-media" src="hero-black-center-plus10-v1.png" alt="Cinematic waterfront portrait" />
+        <div class="hero-shell">
+          <nav class="top-nav">
+            <div class="brand-pill">
+              <span class="brand-text">Welcome to <strong>DENNIS WANG'S</strong> resume</span>
+            </div>
+            <a class="nav-button" href="mailto:huaiyu.wang@yahoo.com">Start a conversation</a>
+          </nav>
+          <div class="hero-spacer"></div>
+          <div class="hero-content">
+            <div>
+              <h1 class="reveal">AI-powered<br />sales &<br />marketing</h1>
+              <p class="hero-copy reveal" style="animation-delay: 0.12s">
+                Nine years in real estate development sales and marketing, currently with Menkes Developments, one of Toronto's leading real estate developers.
+              </p>
+              <div class="hero-actions reveal" style="animation-delay: 0.2s">
+                <a class="hero-connect" href="#contact">Connect</a>
+              </div>
+              <div class="feature-pills mobile-pills reveal" style="animation-delay: 0.28s">
+                <a href="#profile">Profile</a>
+                <a href="#education">Education</a>
+                <a href="#capabilities">Skills</a>
+                <a href="#mbti">My MBTI</a>
+                <a href="#enjoy">What I Enjoy</a>
+              </div>
+            </div>
+            <div class="feature-pills desktop-pills reveal" style="animation-delay: 0.28s">
+              <a href="#profile">Profile</a>
+              <a href="#education">Education</a>
+              <a href="#capabilities">Skills</a>
+              <a href="#mbti">My MBTI</a>
+              <a href="#enjoy">What I Enjoy</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section narrow" id="profile">
+        <h2 class="display reveal">
+          Building the next chapter, <span class="serif">the AI way.</span>
+        </h2>
+        <div class="body-stack reveal">
+          <p>
+            I entered real estate in 2017 and obtained my realtor license, building my foundation in sales, client communication, and market awareness.
+          </p>
+          <p>
+            In 2020, I joined Menkes Developments, one of Toronto's leading real estate developers. I started as Executive Assistant to the High-Rise VP, then transitioned into the Sales & Marketing department, where I now support daily operations, coordination, and execution.
+          </p>
+          <p>
+            I learn quickly and independently. I taught myself video editing and artwork creation, then expanded that ability through AI, learning to build websites, apps, CRM systems, content workflows, and practical digital tools.
+          </p>
+          <p>
+            I see AI as one of the next major milestones in human work. It gives people access to a near-infinite layer of knowledge and digital capability. In the near future, diplomas alone will matter less than creativity, learning ability, critical thinking, and the ability to navigate AI.
+          </p>
+        </div>
+        <div class="profile-grid reveal">
+          <div class="profile-item">
+            <span>Name</span>
+            <strong>Dennis Wang</strong>
+          </div>
+          <div class="profile-item">
+            <span>Date of Birth</span>
+            <strong>March 17, 1994</strong>
+          </div>
+          <div class="profile-item">
+            <span>Location</span>
+            <strong>Aurora, Ontario</strong>
+          </div>
+          <div class="profile-item">
+            <span>Phone</span>
+            <a href="tel:+16478860317">647-886-0317</a>
+          </div>
+          <div class="profile-item">
+            <span>Email</span>
+            <a href="mailto:huaiyu.wang@yahoo.com">huaiyu.wang@yahoo.com</a>
+          </div>
+          <div class="profile-item">
+            <span>MBTI</span>
+            <strong>ISTP-T</strong>
+          </div>
+          <div class="profile-item">
+            <span>Languages</span>
+            <strong>English & Mandarin</strong>
+          </div>
+          <div class="profile-item">
+            <span>Education</span>
+            <strong>University of Toronto, Economics & East Asian Studies</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="education">
+        <div class="section-head">
+          <h2 class="display reveal">Education <span class="serif">and credentials.</span></h2>
+          <p class="reveal">University of Toronto studies in Economics & East Asian Studies, supported by realtor licensing, Microsoft Office fluency, and continuous AI-empowered self-directed learning.</p>
+        </div>
+      </section>
+
+      <section class="section" id="capabilities">
+        <div class="section-head">
+          <h2 class="display reveal">Skillset <span class="serif">I can bring from day one.</span></h2>
+          <p class="reveal">A practical mix of marketing coordination, executive support, sales enablement, and AI-assisted production.</p>
+        </div>
+        <div class="capabilities">
+          <article class="card dark reveal">
+            <h3>Marketing Operations</h3>
+            <p>Campaign calendars, launch checklists, sales materials, project coordination, vendor follow-up, and reporting rhythm.</p>
+            <ul>
+              <li>Budget-aware execution</li>
+              <li>Cross-team coordination</li>
+              <li>High-value product positioning</li>
+            </ul>
+          </article>
+          <article class="card warm reveal">
+            <h3>CRM & Sales Flow</h3>
+            <p>Lead capture, follow-up stages, customer records, appointment flow, sales notes, mass email support, and pipeline visibility.</p>
+            <ul>
+              <li>CRM setup and cleanup</li>
+              <li>Lead routing logic</li>
+              <li>Email content creation</li>
+              <li>Follow-up templates</li>
+            </ul>
+          </article>
+          <article class="card sage reveal">
+            <h3>AI Production</h3>
+            <p>Fast creation of landing pages, visuals, videos, copy, internal tools, research summaries, and workflow automations.</p>
+            <ul>
+              <li>Website prototyping</li>
+              <li>Video editing support</li>
+              <li>Image and layout direction</li>
+            </ul>
+          </article>
+          <article class="card sky reveal">
+            <h3>Digital Growth</h3>
+            <p>Comfortable turning business needs into practical marketing assets, landing pages, CRM workflows, and follow-up systems.</p>
+            <ul>
+              <li>Product storytelling</li>
+              <li>Customer experience support</li>
+              <li>Local market awareness</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="the-handoff">
+        <div class="video-showcase">
+          <div class="video-copy reveal">
+            <h2>The Handoff</h2>
+            <p>
+              A short teaser for a pickleball event, written, directed, filmed, and edited by me. It shows the practical side of my creative skillset: concept development, shot planning, pacing, editing, and building anticipation before the event.
+            </p>
+          </div>
+          <div class="video-frame reveal">
+            <iframe
+              src="https://drive.google.com/file/d/1muqEuMPRrkb0YOb8LMGyFijPHkapjGfY/preview"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+              title="The Handoff promotional clip"
+            ></iframe>
+            <div class="video-tags">
+              <span>Writer</span>
+              <span>Director</span>
+              <span>Cinematographer</span>
+              <span>Editor</span>
+              <span>Event Promotion</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="mbti">
+        <div class="mbti-panel reveal">
+          <div class="mbti-copy">
+            <span class="mbti-badge">ISTP-T</span>
+            <h2>Quiet builder.<br />Fast problem solver.</h2>
+            <p>
+              ISTP is often described as practical, independent, observant, and hands-on. For me, that means I like figuring out how systems work, testing ideas quickly, and turning a messy problem into something usable.
+            </p>
+          </div>
+          <div class="mbti-meter" aria-label="ISTP-T trait breakdown">
+            <div class="trait">
+              <span>I / Introverted</span>
+              <strong>Focused energy, independent work rhythm</strong>
+            </div>
+            <div class="trait">
+              <span>S / Observant</span>
+              <strong>Grounded in details, reality, and practical signals</strong>
+            </div>
+            <div class="trait">
+              <span>T / Thinking</span>
+              <strong>Logic-first decisions and direct problem solving</strong>
+            </div>
+            <div class="trait">
+              <span>P / Prospecting</span>
+              <strong>Flexible, adaptive, and comfortable learning by doing</strong>
+            </div>
+            <div class="trait">
+              <span>T / Turbulent</span>
+              <strong>Self-critical, improvement-driven, and rarely satisfied with average</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="enjoy">
+        <div class="section-head">
+          <h2 class="display reveal">What I enjoy <span class="serif">outside the resume.</span></h2>
+          <p class="reveal">A few things that keep my brain moving when I am not working.</p>
+        </div>
+        <div class="enjoy-grid">
+          <article class="enjoy-card reveal" data-symbol="NBA">
+            <h3>NBA</h3>
+            <p>Following games, players, team chemistry, and the small decisions that change momentum.</p>
+          </article>
+          <article class="enjoy-card reveal" data-symbol="BOAT">
+            <h3>Fishing</h3>
+            <p>A calm obsession. Short-term goal: own a boat and make weekend fishing trips part of normal life.</p>
+          </article>
+          <article class="enjoy-card reveal" data-symbol="LOL">
+            <h3>League of Legends</h3>
+            <p>Strategy, mechanics, team fights, and the endless lesson that timing matters.</p>
+          </article>
+          <article class="enjoy-card reveal" data-symbol="AUTO">
+            <h3>Cars</h3>
+            <p>Design, technology, ownership experience, and the way a good car carries a personality.</p>
+          </article>
+          <article class="enjoy-card reveal" data-symbol="MIC">
+            <h3>Singing</h3>
+            <p>Voice, rhythm, emotion, and the tiny technical details that make a performance feel alive.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="partner" id="contact">
+        <div class="partner-box reveal">
+          <h2>Ready to connect?</h2>
+          <div class="partner-actions">
+            <a class="light-button" href="#home">Back to top</a>
+            <a class="dark-button" href="mailto:huaiyu.wang@yahoo.com">Start a conversation</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll(".reveal").forEach((element, index) => {
+        if (!element.style.animationDelay) {
+          element.style.animationDelay = `${Math.min(index * 0.035, 0.22)}s`;
+        }
+        observer.observe(element);
+      });
+    </script>
+  </body>
+</html>
